@@ -1,69 +1,104 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Lugrasimo } from "next/font/google";
+import LogoIcon from "@/components/LogoIcon";
+import s from "./home.module.css";
+
+const lugrasimo = Lugrasimo({ weight: "400", subsets: ["latin"] });
+
+const socials = [
+  { name: "Facebook", d: "M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7v-7h-2.5v-3H12V8.8C12 6.3 13.5 5 15.7 5c1 0 2 .1 2.3.1v2.6h-1.6c-1.2 0-1.5.6-1.5 1.5V11h3l-.4 3H15v7h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z" },
+  { name: "Instagram", d: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM17.2 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z" },
+  { name: "LinkedIn", d: "M4 9h4v12H4V9Zm2-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 6h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9Z" },
+  { name: "YouTube", d: "M22 8.2a3 3 0 0 0-2-2.1C18.2 5.6 12 5.6 12 5.6s-6.2 0-8 .5a3 3 0 0 0-2 2.1A31 31 0 0 0 1.6 12c0 1.3.1 2.6.4 3.8a3 3 0 0 0 2 2.1c1.8.5 8 .5 8 .5s6.2 0 8-.5a3 3 0 0 0 2-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8ZM10 15.2V8.8l5.2 3.2L10 15.2Z" },
+  { name: "Twitter", d: "M22 5.8c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1a4 4 0 0 0-6.9 3.7A11.4 11.4 0 0 1 3.7 4.7a4 4 0 0 0 1.2 5.4c-.6 0-1.3-.2-1.8-.5 0 2 1.4 3.7 3.2 4-.6.2-1.2.2-1.8.1a4 4 0 0 0 3.8 2.8A8 8 0 0 1 2 18.1 11.4 11.4 0 0 0 8.3 20c7.4 0 11.5-6.2 11.5-11.5v-.5c.8-.6 1.5-1.3 2.2-2.2Z" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={s.page}>
+      <div className={s.canvas}>
+        {/* Une seule photo de fond pour le haut + ABOUT */}
+        <div className={s.ocean}>
+          <main className={s.sea}>
+            <nav className={s.nav}>
+              <Link href="/" className={s.logo}>
+                <LogoIcon className={s.logoIcon} />
+                <span className={`${s.logoText} ${lugrasimo.className}`}>El Bahri</span>
+              </Link>
+              <Link href="/login" className={`${s.login} ${s.gradient}`}>
+                LogIn
+              </Link>
+            </nav>
+
+            <div className={s.hero}>
+              <h1 className={s.title}>
+                Respect the Sea,
+                <br />
+                Fish for
+                <br />
+                Tomorrow.
+              </h1>
+
+              <p className={s.lead}>
+                Report your catches, check the authorized areas and follow the rules that
+                protect our coastline, from your departure at sea until landing.
+              </p>
+
+              <Link href="/signup" className={`${s.cta} ${s.gradient}`}>
+                Create my account
+              </Link>
+            </div>
+          </main>
+
+          <section id="about" className={s.about}>
+            <h2 className={s.aboutTitle}>ABOUT</h2>
+            <p className={s.aboutText}>
+              El Bahri is a smart marine management platform dedicated to protecting
+              Algeria&apos;s marine resources and promoting sustainable fishing. By connecting
+              fishermen with marine experts, El Bahri helps manage fishing regulations, monitor
+              fish populations, organize fair fishing schedules, and detect environmental risks
+              through technology and data.
+            </p>
+            <p className={s.motto}>Our Sea. Our Responsibility.</p>
+          </section>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+        <footer id="contact" className={s.footer}>
+          <Link href="/" className={s.footerLogo}>
+            <LogoIcon className={s.logoIcon} />
+            <span className={`${s.logoText} ${lugrasimo.className}`}>El Bahri</span>
+          </Link>
+
+          <ul className={s.links}>
+            <li><Link href="/">Home</Link></li>
+            <li><Link href="/#about">About</Link></li>
+            <li><Link href="/#contact">ContactUs</Link></li>
+          </ul>
+
+          <div className={s.contact}>
+            <p className={s.contactSmall}>Still have questions about</p>
+            <p className={s.contactBig}>Contact us</p>
+            <p className={s.email}>
+              By email <a href="mailto:bahri@gmail.com">bahri@gmail.com</a>
+            </p>
+            <p className={s.social}>Or on social media</p>
+          </div>
+
+          <span className={s.divider} aria-hidden />
+
+          <ul className={s.icons}>
+            {socials.map((x) => (
+              <li key={x.name}>
+                <a href="#" aria-label={x.name}>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path d={x.d} />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </footer>
+      </div>
     </div>
   );
 }
