@@ -1,0 +1,34 @@
+
+
+html.profile-scale {
+  font-size: clamp(7px, calc(100vw / 58.7), 22px);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 700px) {
+  html.profile-scale { font-size: calc(100vw / 30); }
+}
+
+/* Vessel position marker (blue dot + beam) */
+.vessel-pin { position: relative; }
+.vessel-pin__beam {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 3.6rem; height: 3.6rem;
+  transform: translate(-50%, -100%);
+  background: radial-gradient(ellipse at 50% 100%, rgba(56, 160, 255, 0.55), transparent 70%);
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  pointer-events: none;
+}
+.vessel-pin__dot {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 1.3rem; height: 1.3rem;
+  transform: translate(-50%, -50%);
+  background: #2f8cff;
+  border: 0.2rem solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0.6rem rgba(47, 140, 255, 0.8);
+}
+
+.leaflet-control-attribution { font-size: 0.45rem !important; }

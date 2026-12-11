@@ -1,28 +1,56 @@
+
 "use client";
 
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { PasswordField, SubmitButton, TextField } from "./fields";
+import { loginAccount, createSession } from "@/lib/localAuth";
 
 export default function LoginForm() {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const router = useRouter();
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
     setLoading(true);
-    // TODO : appeler votre API d'authentification ici
-    console.log("login", data);
-    setTimeout(() => setLoading(false), 800);
+    setError("");
+
+    try {
+      const formData = new FormData(e.currentTarget);
+
+      const user = await loginAccount(
+        String(formData.get("email") ?? ""),
+        String(formData.get("password") ?? "")
+      );
+
+      createSession(user);
+      router.replace("/profile");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <TextField id="email" label="Email" type="email" required placeholder="you@example.com" />
       <PasswordField />
+
+      {error && (
+        <p role="alert" className="text-sm text-red-600">
+          {error}
+        </p>
+      )}
+
       <div className="pt-2">
         <SubmitButton loading={loading}>Log in</SubmitButton>
       </div>
+
       <p className="text-center text-xs text-navy/80">
         Don&apos;t have an account?{" "}
         <Link href="/signup" className="font-semibold text-navy underline">

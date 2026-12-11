@@ -1,22 +1,46 @@
+
 "use client";
 
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { PasswordField, SelectField, SubmitButton, TextField } from "./fields";
+import { registerAccount, createSession } from "@/lib/localAuth";
 
 const ROLES = ["Fisherman", "Boat owner", "Marine expert"];
 const PORTS = ["Algiers", "Oran", "Annaba", "Béjaïa", "Skikda", "Mostaganem", "Tipaza", "Jijel"];
 
 export default function SignupForm() {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const router = useRouter();
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
     setLoading(true);
-    // TODO : appeler votre API d'inscription ici
-    console.log("signup", data);
-    setTimeout(() => setLoading(false), 800);
+    setError("");
+
+    try {
+      const formData = new FormData(e.currentTarget);
+
+      const user = await registerAccount({
+        email: String(formData.get("email") ?? ""),
+        fullName: String(formData.get("fullName") ?? ""),
+        role: String(formData.get("role") ?? ""),
+        port: String(formData.get("port") ?? ""),
+        license: String(formData.get("license") ?? ""),
+        password: String(formData.get("password") ?? ""),
+      });
+
+      createSession(user);
+      router.replace("/profile");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -25,18 +49,22 @@ export default function SignupForm() {
         <SelectField id="role" label="I am a" options={ROLES} dark />
         <SelectField id="port" label="Home port" options={PORTS} />
       </div>
+
       <TextField id="email" label="Email" type="email" required placeholder="you@example.com" />
       <TextField id="fullName" label="Full name" required placeholder="Enter your name" />
       <PasswordField />
-      <TextField
-        id="license"
-        label="License number"
-        required
-        placeholder="Enter your license number"
-      />
+      <TextField id="license" label="License number" required placeholder="Enter your license number" />
+
+      {error && (
+        <p role="alert" className="text-sm text-red-600">
+          {error}
+        </p>
+      )}
+
       <div className="pt-2">
         <SubmitButton loading={loading}>Sign up →</SubmitButton>
       </div>
+
       <p className="border-t border-white/30 pt-4 text-center text-xs text-navy/80">
         Already have an account?{" "}
         <Link href="/login" className="font-semibold text-navy underline">

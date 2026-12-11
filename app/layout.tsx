@@ -10,6 +10,7 @@ import "@fontsource/anton";
 import "@fontsource/space-mono/400.css";
 import "@fontsource/space-mono/700.css";
 import "./globals.css";
+import "./profile/profile-global.css";
 
 export const metadata: Metadata = {
   title: "El Bahri — Respect the Sea, Fish for Tomorrow",
