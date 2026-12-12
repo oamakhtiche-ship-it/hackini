@@ -2,14 +2,14 @@ export type AppRole = "fisher" | "expert" | "admin";
 
 /**
  * Transforme le rôle saisi à l'inscription en rôle de l'application :
- *  - "Administrator"               -> admin  -> /admin/dashboard
- *  - "Marine expert", "Boat owner" -> expert -> /expert/dashboard
- *  - "Fisherman"                   -> fisher -> /map
+ *  - "Administrator" -> admin  -> /admin/dashboard
+ *  - "Marine expert" -> expert -> /expert/dashboard
+ *  - "Fisherman"     -> fisher -> /map
  */
 export function normalizeRole(role: string | null | undefined): AppRole {
   const r = (role ?? "").toLowerCase();
   if (r.includes("admin")) return "admin";
-  if (r.includes("expert") || r.includes("owner")) return "expert";
+  if (r.includes("expert")) return "expert";
   return "fisher"; // Fisherman
 }
 

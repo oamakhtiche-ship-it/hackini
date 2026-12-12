@@ -6,6 +6,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PasswordField, SubmitButton, TextField } from "./fields";
 import { loginAccount, createSession } from "@/lib/localAuth";
+import { ensureDemoAdmin } from "@/lib/demoAdmin";
+import { getHomeRoute } from "@/lib/roles";
 
 export default function LoginForm() {
   const [loading, setLoading] = useState(false);
@@ -20,13 +22,14 @@ export default function LoginForm() {
     try {
       const formData = new FormData(e.currentTarget);
 
+      await ensureDemoAdmin(); // crée le compte admin de démo s'il n'existe pas
       const user = await loginAccount(
         String(formData.get("email") ?? ""),
         String(formData.get("password") ?? "")
       );
 
       createSession(user);
-      router.replace("/profile");
+      router.replace(getHomeRoute(user.role));
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong."
@@ -60,3 +63,4 @@ export default function LoginForm() {
     </form>
   );
 }
+
