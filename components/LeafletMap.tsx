@@ -63,17 +63,15 @@ export default function LeafletMap({ markers, selectedId, onSelect }: Props) {
   }, []);
 
   // base layer (satellite / streets)
- useEffect(() => {
-  const m = map.current;
-  if (!m) return;
-  const b = BASES[base];
-  const tiles = L.tileLayer(b.url, { attribution: b.attribution, maxZoom: 14 })
-    .on("tileerror", (e) => console.warn("Tuile en erreur :", (e as L.TileErrorEvent).tile.src))
-    .addTo(m);
-  return () => {
-    tiles.remove();
-  };
-}, [base]);
+  useEffect(() => {
+    const m = map.current;
+    if (!m) return;
+    const b = BASES[base];
+    const tiles = L.tileLayer(b.url, { attribution: b.attribution, maxZoom: 14 }).addTo(m);
+    return () => {
+      tiles.remove();
+    };
+  }, [base]);
 
   // regions + selected pin
   useEffect(() => {

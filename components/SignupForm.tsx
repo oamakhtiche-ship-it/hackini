@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -5,7 +6,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PasswordField, SelectField, SubmitButton, TextField } from "./fields";
 import { registerAccount, createSession } from "@/lib/localAuth";
-import { getHomeRoute } from "@/lib/roles";
 
 const ROLES = ["Fisherman", "Boat owner", "Marine expert"];
 const PORTS = ["Algiers", "Oran", "Annaba", "Béjaïa", "Skikda", "Mostaganem", "Tipaza", "Jijel"];
@@ -33,7 +33,7 @@ export default function SignupForm() {
       });
 
       createSession(user);
-      router.replace(getHomeRoute(user.role));
+      router.replace("/profile");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong."

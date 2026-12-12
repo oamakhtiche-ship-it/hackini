@@ -1,22 +1,16 @@
+
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PasswordField, SubmitButton, TextField } from "./fields";
 import { loginAccount, createSession } from "@/lib/localAuth";
-import { getHomeRoute } from "@/lib/roles";
-import { ensureDemoAdmin } from "@/lib/demoAdmin";
 
 export default function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
-
-  // Crée le compte admin de démo (à retirer avec un vrai backend)
-  useEffect(() => {
-    ensureDemoAdmin();
-  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,7 +26,7 @@ export default function LoginForm() {
       );
 
       createSession(user);
-      router.replace(getHomeRoute(user.role));
+      router.replace("/profile");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong."

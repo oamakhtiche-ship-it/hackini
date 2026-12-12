@@ -30,13 +30,3 @@ body {
 .btn-gradient {
   background-image: linear-gradient(90deg, #7fd6e3 0%, #2b6ea3 55%, #173f73 100%);
 }
-.leaflet-container img.leaflet-tile,
-.leaflet-container img.leaflet-marker-icon,
-.leaflet-container img.leaflet-marker-shadow {
-  max-width: none !important;
-  max-height: none !important;
-}
-
-.leaflet-container {
-  background: #0b2a55;
-}
