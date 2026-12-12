@@ -1,0 +1,44 @@
+.rp-card {
+  --rp-navy: #12264a;
+  --rp-cyan: #00c2d6;
+  --rp-muted: #5b6b85;
+
+  background: #fff;
+  color: var(--rp-navy);
+  border-radius: 22px;
+  padding: 24px;
+  width: min(100%, 520px);
+  box-shadow: 0 2px 8px rgba(18, 38, 74, 0.05);
+}
+.rp-card h2 { margin: 0 0 18px; font-size: 16px; font-weight: 700; }
+
+.rp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.rp-field { display: flex; flex-direction: column; gap: 6px; }
+.rp-field.is-wide { grid-column: 1 / -1; }
+.rp-field label { font-size: 11px; font-weight: 500; color: var(--rp-muted); }
+.rp-field input {
+  font: inherit; font-size: 13px; color: var(--rp-navy);
+  border: 1px solid #b9c8de; border-radius: 14px;
+  padding: 11px 14px; background: #fff; min-width: 0;
+}
+.rp-field input:read-only { background: #f4f7fb; border-color: #dbe5f2; }
+.rp-field input:focus-visible { outline: 2px solid var(--rp-cyan); outline-offset: 1px; }
+
+.rp-actions { display: flex; gap: 10px; margin-top: 22px; }
+.rp-btn {
+  flex: 1; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+  padding: 13px 18px; border-radius: 999px;
+}
+.rp-btn.is-primary { background: var(--rp-cyan); color: var(--rp-navy); }
+.rp-btn.is-secondary { background: #eef3fa; color: var(--rp-navy); }
+.rp-btn:focus-visible { outline: 2px solid var(--rp-navy); outline-offset: 2px; }
+
+.rp-logout {
+  display: block; margin: 16px auto 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 12px; font-weight: 700; color: var(--rp-muted); text-decoration: underline;
+}
+.rp-msg { margin: 12px 0 0; font-size: 12px; color: #1d6b43; }
+
+@media (max-width: 520px) {
+  .rp-grid { grid-template-columns: 1fr; }
+}

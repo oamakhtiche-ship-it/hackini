@@ -1,0 +1,7 @@
+/* Lina's views bring their own <main> with min-h-screen and padding:
+   inside the expert shell we remove those so the navbar and content line up. */
+.ed-embed > main {
+  min-height: 0;
+  padding: 32px 0 0;
+  background: transparent;
+}
